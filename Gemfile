@@ -37,7 +37,7 @@ gem "kaminari", "~> 1.2"
 gem "ransack", "~> 4.0"
 
 # Background jobs
-gem "sidekiq", "~> 7.2"
+gem "sidekiq", "~> 8.0"
 
 # CORS
 gem "rack-cors", "~> 2.0"
