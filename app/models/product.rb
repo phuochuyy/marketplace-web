@@ -14,7 +14,7 @@ class Product < ApplicationRecord
   validates :slug, presence: true, uniqueness: true
 
   # Enums
-  enum status: { draft: 0, published: 1, archived: 2, suspended: 3 }
+  enum :status, { draft: 0, published: 1, archived: 2, suspended: 3 }
 
   # Callbacks
   before_validation :generate_slug, on: :create

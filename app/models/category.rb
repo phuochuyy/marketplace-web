@@ -9,7 +9,7 @@ class Category < ApplicationRecord
   validates :slug, presence: true, uniqueness: true
 
   # Enums
-  enum status: { inactive: 0, active: 1 }
+  enum :status, { inactive: 0, active: 1 }
 
   # Callbacks
   before_validation :generate_slug, on: :create

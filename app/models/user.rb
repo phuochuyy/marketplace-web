@@ -16,7 +16,7 @@ class User < ApplicationRecord
   validates :last_name, presence: true
 
   # Enums
-  enum role: { customer: 0, seller: 1, admin: 2 }
+  enum :role, { customer: 0, seller: 1, admin: 2 }
 
   # Callbacks
   before_save :set_default_role

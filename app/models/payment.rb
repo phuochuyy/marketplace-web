@@ -8,8 +8,8 @@ class Payment < ApplicationRecord
   validates :transaction_id, presence: true, uniqueness: true
 
   # Enums
-  enum status: { pending: 0, completed: 1, failed: 2, refunded: 3, cancelled: 4 }
-  enum payment_method: { credit_card: 0, bank_transfer: 1, digital_wallet: 2, cryptocurrency: 3 }
+  enum :status, { pending: 0, completed: 1, failed: 2, refunded: 3, cancelled: 4 }
+  enum :payment_method, { credit_card: 0, bank_transfer: 1, digital_wallet: 2, cryptocurrency: 3 }
 
   # Money configuration
   monetize :amount_cents, as: :amount

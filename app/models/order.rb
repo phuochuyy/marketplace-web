@@ -9,7 +9,7 @@ class Order < ApplicationRecord
   validates :total_amount, presence: true, numericality: { greater_than_or_equal_to: 0 }
 
   # Enums
-  enum status: { pending: 0, confirmed: 1, processing: 2, shipped: 3, delivered: 4, cancelled: 5, refunded: 6 }
+  enum :status, { pending: 0, confirmed: 1, processing: 2, shipped: 3, delivered: 4, cancelled: 5, refunded: 6 }
 
   # Callbacks
   before_save :calculate_total_amount
