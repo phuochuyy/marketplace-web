@@ -28,7 +28,7 @@ gem "pundit", "~> 2.3"
 
 # File uploads
 gem "carrierwave", "~> 3.0"
-gem "mini_magick", "~> 4.12"
+gem "mini_magick", "~> 5.3"
 
 # Pagination
 gem "kaminari", "~> 1.2"
