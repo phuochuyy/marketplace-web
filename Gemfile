@@ -43,7 +43,7 @@ gem "sidekiq", "~> 7.2"
 gem "rack-cors", "~> 2.0"
 
 # Environment variables
-gem "dotenv-rails", "~> 2.8"
+gem "dotenv-rails", "~> 3.1"
 
 # Money handling
 gem "money-rails", "~> 1.15"
