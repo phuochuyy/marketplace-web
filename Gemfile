@@ -34,7 +34,7 @@ gem "mini_magick", "~> 4.12"
 gem "kaminari", "~> 1.2"
 
 # Search
-gem "ransack", "~> 4.0"
+gem "ransack", "~> 4.4"
 
 # Background jobs
 gem "sidekiq", "~> 7.2"
