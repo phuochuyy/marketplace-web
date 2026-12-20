@@ -1,87 +1,47 @@
-# Sàn Thương Mại Điện Tử Bán Sản Phẩm Số
+# Digital Marketplace
 
-Một sàn thương mại điện tử chuyên bán sản phẩm số được xây dựng bằng Ruby on Rails 8.0.
+The data model and domain rules for a marketplace that sells digital products, built with Ruby on Rails 8. The web interface is not built yet.
 
-## Tính năng chính
+## Features
 
-### Cho Người bán
-- Đăng ký và quản lý tài khoản người bán
-- Tạo và quản lý sản phẩm số
-- Upload và quản lý file số
-- Theo dõi đơn hàng và doanh thu
-- Quản lý đánh giá sản phẩm
+- Users with customer, seller and admin roles (Devise)
+- Products with draft, published, archived and suspended states, grouped in nested categories
+- Digital files attached to products
+- Orders, order items and payments
+- Product reviews with 1–5 star ratings
+- Prices stored with Money Rails
 
-### Cho Người mua
-- Duyệt và tìm kiếm sản phẩm
-- Mua sản phẩm số
-- Tải xuống file sau khi mua
-- Đánh giá và nhận xét sản phẩm
-- Quản lý lịch sử mua hàng
+## Tech stack
 
-### Cho Quản trị viên
-- Quản lý người dùng
-- Quản lý danh mục sản phẩm
-- Kiểm duyệt sản phẩm
-- Quản lý đơn hàng và thanh toán
-- Thống kê và báo cáo
+Ruby 3.3, Rails 8.0, PostgreSQL, Redis, Devise, Pundit, CarrierWave, Money Rails, RSpec and Factory Bot.
 
-## Công nghệ sử dụng
+## Getting started
 
-- **Backend**: Ruby on Rails 8.0
-- **Database**: PostgreSQL
-- **Cache**: Redis
-- **Authentication**: Devise
-- **Authorization**: Pundit
-- **File Upload**: CarrierWave
-- **Background Jobs**: Sidekiq
-- **Search**: Ransack
-- **Money Handling**: Money Rails
-- **State Machine**: AASM
+Prerequisites: Ruby 3.3.9, Docker.
 
-## Yêu cầu hệ thống
+```bash
+cp env.example .env
+docker compose up -d db redis  # PostgreSQL 5432, Redis 6379 (pgAdmin and Redis Commander are optional)
+bundle install
+bin/rails db:create db:migrate db:seed
+```
 
-- Ruby 3.2.0+
-- Docker & Docker Compose (khuyến nghị)
-- Node.js 16+ (cho asset pipeline)
+Demo users (password `password123`): `admin@marketplace.com`, `seller@marketplace.com`, `customer@marketplace.com`.
 
-## Cài đặt
+## Running checks
 
-1. Clone repository
-2. Chạy `bundle install` để cài đặt dependencies
-3. Khởi động Docker services với `docker-compose up -d`
-4. Chạy `rails db:create db:migrate db:seed`
-5. Khởi động Rails server với `rails server`
+```bash
+bin/rubocop
+bin/brakeman
+```
 
-## Tài khoản mẫu
+The model specs and factories in `spec/` do not run yet: the RSpec setup (`spec/rails_helper.rb`) is missing.
 
-- **Admin**: admin@marketplace.com / password123
-- **Seller**: seller@marketplace.com / password123
-- **Customer**: customer@marketplace.com / password123
+## Project structure
 
-## Cấu trúc Database
-
-### Models chính
-
-- **User**: Quản lý người dùng với 3 roles (customer, seller, admin)
-- **Category**: Danh mục sản phẩm với phân cấp
-- **Product**: Sản phẩm số với giá tiền và trạng thái
-- **DigitalFile**: File số của sản phẩm
-- **Order & OrderItem**: Đơn hàng và chi tiết đơn hàng
-- **Review**: Đánh giá sản phẩm với rating 1-5 sao
-- **Payment**: Thông tin thanh toán với nhiều phương thức
-
-## Cấu hình
-
-- Database: PostgreSQL với Docker
-- Cache: Redis với Docker
-- File Storage: CarrierWave
-- Background Jobs: Sidekiq
-- Testing: RSpec với Factory Bot
-
-## Deployment
-
-Hỗ trợ deployment với Kamal (Docker) hoặc Docker Compose.
-
-## License
-
-MIT License
+```
+app/models/      users, categories, products, digital files, orders, payments, reviews
+db/              migrations, schema and seeds
+spec/models/     model specs
+spec/factories/  Factory Bot factories
+```
