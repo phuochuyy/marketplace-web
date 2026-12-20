@@ -28,7 +28,7 @@ gem "pundit", "~> 2.3"
 
 # File uploads
 gem "carrierwave", "~> 3.0"
-gem "mini_magick", "~> 4.12"
+gem "mini_magick", "~> 5.3"
 
 # Pagination
 gem "kaminari", "~> 1.2"
@@ -37,13 +37,13 @@ gem "kaminari", "~> 1.2"
 gem "ransack", "~> 4.0"
 
 # Background jobs
-gem "sidekiq", "~> 7.2"
+gem "sidekiq", "~> 8.0"
 
 # CORS
-gem "rack-cors", "~> 2.0"
+gem "rack-cors", "~> 3.0"
 
 # Environment variables
-gem "dotenv-rails", "~> 2.8"
+gem "dotenv-rails", "~> 3.1"
 
 # Money handling
 gem "money-rails", "~> 1.15"
@@ -82,7 +82,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   # RSpec testing framework
-  gem "rspec-rails", "~> 6.1"
+  gem "rspec-rails", "~> 8.0"
   gem "factory_bot_rails", "~> 6.4"
   gem "faker", "~> 3.2"
 end
