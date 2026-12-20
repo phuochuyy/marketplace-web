@@ -20,7 +20,7 @@ class Order < ApplicationRecord
 
   # Methods
   def add_product(product, quantity = 1)
-    order_item = order_items.find_by(product: product)
+    order_item = order_items.detect { |item| item.product_id == product.id }
     if order_item
       order_item.update(quantity: order_item.quantity + quantity)
     else
@@ -30,7 +30,8 @@ class Order < ApplicationRecord
   end
 
   def remove_product(product)
-    order_items.find_by(product: product)&.destroy
+    order_item = order_items.detect { |item| item.product_id == product.id }
+    order_items.destroy(order_item) if order_item
     calculate_total_amount
   end
 

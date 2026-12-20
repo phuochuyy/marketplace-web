@@ -1,9 +1,7 @@
 FactoryBot.define do
   factory :category do
-    name { "MyString" }
-    description { "MyText" }
-    slug { "MyString" }
-    parent_id { 1 }
-    status { 1 }
+    sequence(:name) { |n| "Category #{n}" }
+    description { "Digital products" }
+    status { :active }
   end
 end

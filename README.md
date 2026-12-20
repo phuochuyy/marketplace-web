@@ -28,14 +28,14 @@ bin/rails db:create db:migrate db:seed
 
 Demo users (password `password123`): `admin@marketplace.com`, `seller@marketplace.com`, `customer@marketplace.com`.
 
-## Running checks
+## Running tests
 
 ```bash
+RAILS_ENV=test bin/rails db:create db:schema:load   # once
+bundle exec rspec
 bin/rubocop
 bin/brakeman
 ```
-
-The model specs and factories in `spec/` do not run yet: the RSpec setup (`spec/rails_helper.rb`) is missing.
 
 ## Project structure
 
@@ -43,5 +43,5 @@ The model specs and factories in `spec/` do not run yet: the RSpec setup (`spec/
 app/models/      users, categories, products, digital files, orders, payments, reviews
 db/              migrations, schema and seeds
 spec/models/     model specs
-spec/factories/  Factory Bot factories
+spec/factories/  Factory Bot factories, checked by spec/factories_spec.rb
 ```

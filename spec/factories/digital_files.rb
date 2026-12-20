@@ -1,9 +1,8 @@
 FactoryBot.define do
   factory :digital_file do
-    product { nil }
-    file_name { "MyString" }
-    file_path { "MyString" }
-    file_size { 1 }
-    file_type { "MyString" }
+    product
+    file_name { "guide.pdf" }
+    file_path { "/storage/files/guide.pdf" }
+    file_size { 2 * 1024 * 1024 }
   end
 end

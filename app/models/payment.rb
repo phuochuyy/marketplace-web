@@ -9,7 +9,9 @@ class Payment < ApplicationRecord
 
   # Enums
   enum :status, { pending: 0, completed: 1, failed: 2, refunded: 3, cancelled: 4 }
-  enum :payment_method, { credit_card: 0, bank_transfer: 1, digital_wallet: 2, cryptocurrency: 3 }
+  # payment_method is a string column, so the enum stores the names
+  enum :payment_method, { credit_card: "credit_card", bank_transfer: "bank_transfer",
+                          digital_wallet: "digital_wallet", cryptocurrency: "cryptocurrency" }
 
   # Money configuration
   monetize :amount_cents, as: :amount
@@ -22,8 +24,9 @@ class Payment < ApplicationRecord
     completed?
   end
 
+  # Overrides the enum predicate: a cancelled payment also counts as failed
   def failed?
-    failed? || cancelled?
+    super || cancelled?
   end
 
   def can_be_refunded?
