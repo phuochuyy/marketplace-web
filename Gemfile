@@ -46,7 +46,7 @@ gem "rack-cors", "~> 3.0"
 gem "dotenv-rails", "~> 3.1"
 
 # Money handling
-gem "money-rails", "~> 1.15"
+gem "money-rails", "~> 3.1"
 
 # State machine
 gem "aasm", "~> 5.5"
