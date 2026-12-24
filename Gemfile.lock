@@ -90,7 +90,7 @@ GEM
     brakeman (8.1.1)
       racc
     builder (3.3.0)
-    carrierwave (3.1.4)
+    carrierwave (3.1.5)
       activemodel (>= 6.0.0)
       activesupport (>= 6.0.0)
       addressable (~> 2.6)
@@ -115,7 +115,7 @@ GEM
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
       railties (>= 6.1)
-    drb (2.3.0)
+    drb (2.3.2)
     ed25519 (1.4.0)
     erb (6.1.0)
     erubi (1.13.1)
@@ -149,7 +149,7 @@ GEM
     jbuilder (2.15.1)
       actionview (>= 7.0.0)
       activesupport (>= 7.0.0)
-    json (3.3.1)
+    json (3.3.2)
     kamal (2.13.0)
       activesupport (>= 7.0)
       base64 (~> 0.2)
@@ -465,7 +465,7 @@ DEPENDENCIES
   bcrypt (~> 3.1.7)
   bootsnap
   brakeman
-  carrierwave (~> 3.0)
+  carrierwave (~> 3.1)
   debug
   devise (~> 5.0)
   dotenv-rails (~> 3.1)

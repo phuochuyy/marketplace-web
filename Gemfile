@@ -27,7 +27,7 @@ gem "devise", "~> 5.0"
 gem "pundit", "~> 2.3"
 
 # File uploads
-gem "carrierwave", "~> 3.0"
+gem "carrierwave", "~> 3.1"
 gem "mini_magick", "~> 5.3"
 
 # Pagination
