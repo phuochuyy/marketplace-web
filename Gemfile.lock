@@ -101,7 +101,7 @@ GEM
     connection_pool (3.0.3)
     crass (1.0.10)
     date (3.7.1)
-    debug (1.13.2)
+    debug (1.13.3)
       irb (~> 1.17)
       reline (>= 0.3.8)
     devise (5.0.4)
@@ -320,11 +320,11 @@ GEM
       activerecord (>= 7.2)
       activesupport (>= 7.2)
       i18n
-    rbs (4.3.0)
+    rbs (4.4.0)
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
